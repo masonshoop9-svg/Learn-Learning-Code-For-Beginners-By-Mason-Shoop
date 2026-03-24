@@ -1,0 +1,100 @@
+<html>
+  <head>
+      <title>Sign in</title>
+      <link rel="stylesheet" href="index.css">
+  </head>
+  <body>
+    <h2>User Login</h2>
+    <select id="users"></select>
+    <button disabled="true" id="signInBt" onclick="signIn()" style="background-color: #d02020;">Sign in as this user</button><button onclick="removeUser()">Remove user?</button>
+    <br>
+    <span>New user?</span><input id="newUserIn"><button onclick="newUser()" id="newUserBt">Add new user</button>
+    
+    <script>
+    let signInBt = document.getElementById("signInBt")
+    let userSelect = document.getElementById("users")
+    let newUserIn = document.getElementById("newUserIn")
+    let webSocket = new WebSocket("ws://localhost:7000")
+    let wait = false
+
+    newUserIn.addEventListener("keydown", function(e){
+      if (e.key == "Enter"){
+        newUser()
+      }
+    })
+    webSocket.onopen= ()=>{
+        webSocket.send(JSON.stringify({command: "get users"}))
+
+        webSocket.onmessage = (obj)=>{
+          let message = JSON.parse(obj.data)
+
+          if (message.command == "get users"){
+            try{
+              Object.keys(JSON.parse(message.output)).forEach(item=>{
+              userSelect.innerHTML += `<option value='${item}'>${item}</option>`
+              })
+            }
+            catch (e){
+              userSelect.innerHTML += `<option value='${e}'>${e}</option>`
+            }
+            signInBt.style = "background-color: auto;"
+            signInBt.disabled = false
+          }
+          else if(message.command == "made user files"){
+              wait = false
+          }
+        }
+    }
+
+
+    function signIn(USER){
+      let userID = new URL(window.location.origin + "/Client/html/index.html");
+      userID.searchParams.set("user", USER||userSelect.value);
+      
+      let a = document.createElement("a")
+      a.href = userID.href
+      document.body.appendChild(a)
+      a.click()
+    }
+
+
+    async function newUser(){
+      try{
+      let Return = false
+
+      Array.from(userSelect.children).forEach(item=>{
+        if (item.value == newUserIn.value){
+          Return = true
+        }
+      })
+
+      if (Return == false && newUserIn.value.trim() != ""){
+        webSocket.send(JSON.stringify({command: "add user", name: newUserIn.value}))
+        wait = true
+        document.getElementById("newUserBt").style = "background-color: #d02020;"
+        await new Promise(resolve=>{
+          setInterval(function(){
+            if (wait == false){
+              clearInterval()
+              resolve()
+            }
+          },1)
+        })
+        signIn(newUserIn.value)
+        
+      }
+    }
+      catch (e){
+        signInBt.innerHTML = e.messsage
+      }
+    }
+
+    function removeUser(){
+      if (confirm("Are you sure?") == true){
+        webSocket.send(JSON.stringify({command: "remove user", name: userSelect.value}))
+        window.location.reload()
+      }
+    }
+    </script>
+  </body>
+</html>

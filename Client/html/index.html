@@ -1,0 +1,41 @@
+<html>
+    <head>
+        <link rel="stylesheet" href="/index.css">
+        
+        <title>Pick a language</title>
+    </head>
+    <body toolTip="This has no tooltip :(.">
+        <script src="/Client/debug.js"></script>
+
+        <div style="position: fixed;right: 5px; top: 5px;background-color: #101010;border-radius: 6px; border: solid 2px;" Show="hi">user id: <span DisProp="userID"></span><br><button onclick="window.location.reload()">Refresh</button><button onclick="window.location.href = 'https://stackblitzstarters6j44ofnl-oyj3--8000--4c73681d.local-credentialless.webcontainer.io/ ';">
+            Go to sign in
+          </button></div>
+
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/monokai.min.css">
+
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+
+        <div id="startSection" loadHtml="/Client/html/chooseLang.html" style="display: block">
+        </div>
+
+        <div id="intro" loadHtml="/Client/html/intro.html" style="display: none;"></div>
+
+        <div codeEditor='undefined,undefined,JS/consoleHi'></div>
+        <div codeEditor='undefined,undefined,JS/objects'></div>
+        <div codeEditor='undefined,undefined,JS/array'></div>
+
+
+        <script>
+          hljs.highlightAll();
+        </script>
+        
+        <script src="/Client/htmlFetch.js"></script>
+        <script src="/Client/help.js"></script>
+        <script src="/Client/wsCode.js"></script>
+        <script src="/Client/toolTip.js"></script>
+        <script src="/Client/show.js"></script>
+        <script src="/Client/index.js"></script>
+        <script src="/Client/codeAAtr.js"></script>
+        <script src="/Client/DisProp.js"></script>
+    </body>
+</html>

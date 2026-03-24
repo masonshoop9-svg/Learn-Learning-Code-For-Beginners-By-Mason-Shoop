@@ -1,0 +1,16 @@
+{
+  "name": "node-starter",
+  "private": true,
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "chmod +x R && ./R"
+  },
+  "dependencies": {
+    "highlightjs": "^9.16.2",
+    "three": "^0.183.2",
+    "ws": "^8.19.0"
+  },
+  "devDependencies": {
+    "sass": "^1.98.0"
+  }
+}

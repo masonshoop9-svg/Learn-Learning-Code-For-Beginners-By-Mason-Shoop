@@ -1,0 +1,71 @@
+@use "sass:color"
+
+$bodyC: #c0ffc0
+$bodyBC: #303030
+
+=default($color: $bodyC,$bgc: auto,$radius: none,$border: none,$fontF: sans-serif)
+    color: $color
+    background-color: $bgc
+    border-radius: $radius
+    border: $border
+    font-family: $fontF
+
+body
+    +default($bgc: $bodyBC)
+div
+    +default
+h1
+    +default
+h2
+    +default
+h3
+    +default
+h4
+    +default
+h5
+    +default
+h6
+    +default
+span
+    +default
+a
+    +default
+input
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 8px)
+button
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 8px)
+select
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 8px)
+textarea
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 8px)
+iframe
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 8px)
+em
+    +default($color: color.adjust($bodyC, $lightness: -30%,$saturation: -90%))
+code
+    white-space: pre
+
+#consoleLog
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 3px)
+    position: fixed
+    right: 30px
+    top: 30px
+    
+.typeAreaDiv
+    +default($bgc: #202020, $border: solid 1px #cccccc,$radius: 3px)
+
+.forever
+    color: #c00000
+.easy
+    color: #cfff00
+.hard
+    color: #f0c000
+.medium
+    color: #c0c000
+
+
+
+
+
+
+
